@@ -20,7 +20,7 @@ const arrowStyles = "transition-transform duration-200 group-hover:-rotate-45";
 export default function Works() {
   return (
     <div className="min-h-screen flex flex-col">
-      <main className="w-11/12 md:w-1/2 flex flex-col mx-auto gap-8 pt-12 flex-1">
+      <main className="w-11/12 md:w-1/2 flex flex-col mx-auto gap-8 py-6 flex-1">
         <JsonLd
           graph={[
             {

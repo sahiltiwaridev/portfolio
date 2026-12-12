@@ -74,25 +74,20 @@ export default function Home() {
               </Link>
             </li>
             <li>
+              <Link href="./freelance" className="group">
+                <div className={pageLinkStyles}>
+                  <ArrowRight className={arrowStyles} aria-hidden="true" />
+                  <span>Work with me (Freelance)</span>
+                </div>
+              </Link>
+            </li>
+            <li>
               <Link href="/contact" className="group">
                 <div className={pageLinkStyles}>
                   <ArrowRight className={arrowStyles} aria-hidden="true" />
                   <span>Get in touch</span>
                 </div>
               </Link>
-            </li>
-            <li>
-              <a
-                href="/Sahil_Tiwari_Resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group"
-              >
-                <div className={pageLinkStyles}>
-                  <ArrowRight className={arrowStyles} aria-hidden="true" />
-                  <span>Resume</span>
-                </div>
-              </a>
             </li>
           </ul>
           <ul aria-label="Social links">

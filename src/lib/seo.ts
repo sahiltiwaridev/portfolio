@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 
 /**
  * Single source of truth for everything SEO-related.
- * When move to a custom domain, set NEXT_PUBLIC_SITE_URL in Vercel
+ * When I move to a custom domain, set NEXT_PUBLIC_SITE_URL in Vercel
  * (or change the fallback below) and every canonical URL, sitemap entry,
  * OG tag and JSON-LD block updates with it.
  */
+
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ??
+  process.env.NEXT_PUBLIC_SITE_URL ||
   "https://portfolio-six-chi-kmc4bfrxcz.vercel.app"
 ).replace(/\/$/, "");
 
@@ -30,6 +31,8 @@ export const SOCIAL_PROFILES = [
   "https://x.com/Sahil_Creates",
   "https://hashnode.com/@sahiltiwari",
 ];
+
+type PageSeo = { title: string; description: string; path: string };
 
 export const PAGES = {
   home: {
@@ -56,20 +59,20 @@ export const PAGES = {
     description:
       "Linkly is an offline-first Android app for sharing your profile instantly via QR code. No internet, no typing, no accounts. Built with React Native and Expo.",
   },
+  freelance: {
+    path: "/freelance",
+    title: "Freelance Web, Mobile & Desktop Developer | Sahil Tiwari",
+    description:
+      "Freelance developer for web, mobile and desktop apps, built with React, Next.js, React Native, Electron and NestJS. Share your idea and Sahil will get back to you.",
+  },
   contact: {
     path: "/contact",
     title: "Contact Sahil Tiwari — Open to Frontend & Full-Stack Roles",
     description:
       "Contact Sahil Tiwari, a frontend and full-stack developer open to full-time roles, remote work and relocation.",
   },
-} as const;
+} as const satisfies Record<string, PageSeo>;
 
-type PageSeo = { title: string; description: string; path: string };
-
-/**
- * Next.js replaces (not merges) openGraph/twitter when a page defines its own,
- * so every page has to carry the full set. This keeps them all consistent.
- */
 export function buildMetadata({ title, description, path }: PageSeo): Metadata {
   return {
     title: { absolute: title },

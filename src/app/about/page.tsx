@@ -17,7 +17,7 @@ export const metadata = buildMetadata({ ...PAGES.about });
 export default function About() {
   return (
     <div className="min-h-screen flex flex-col">
-      <main className="w-11/12 md:w-1/2 flex flex-col mx-auto gap-8 pt-12 flex-1">
+      <main className="w-11/12 md:w-1/2 flex flex-col mx-auto gap-8 py-6 flex-1">
         <JsonLd
           graph={[
             {
@@ -34,6 +34,7 @@ export default function About() {
         />
         <Header headername="About Me" />
         <article className="flex flex-col gap-6">
+          <SectionDivider title="intro" />
           <p>
             I’m Sahil, a frontend and full-stack developer from Habra, a small
             town a few kilometres from Kolkata. I build with React, Next.js,

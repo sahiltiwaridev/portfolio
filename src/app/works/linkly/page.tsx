@@ -21,7 +21,7 @@ const arrowStyles = "transition-transform duration-200 group-hover:-rotate-45";
 export default function Linkly() {
   return (
     <div className="min-h-screen flex flex-col">
-      <main className="w-11/12 md:w-1/2 flex flex-col mx-auto gap-8 pt-12 flex-1">
+      <main className="w-11/12 md:w-1/2 flex flex-col mx-auto gap-8 py-6 flex-1">
         <JsonLd
           graph={[
             {
@@ -84,38 +84,44 @@ export default function Linkly() {
           </p>
           <SectionDivider title="Built with" />
           <p>React Native, Expo, MMKV, Zustand, NativeWind, TypeScript.</p>
+          <nav aria-label="Project navigation">
+            <ul aria-label="Social links">
+              <li>
+                <Link
+                  href="https://hashnode.com/@sahiltiwari"
+                  className="group"
+                >
+                  <div className={pageLinkStyles}>
+                    <ArrowRight className={arrowStyles} aria-hidden="true" />
+                    <span>Read how it was built</span>
+                  </div>
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="https://linkly-website.vercel.app/"
+                  className="group"
+                >
+                  <div className={pageLinkStyles}>
+                    <ArrowRight className={arrowStyles} aria-hidden="true" />
+                    <span>Download APK</span>
+                  </div>
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="https://github.com/sahiltiwaridev/linkly"
+                  className="group"
+                >
+                  <div className={pageLinkStyles}>
+                    <ArrowRight className={arrowStyles} aria-hidden="true" />
+                    <span>Source</span>
+                  </div>
+                </Link>
+              </li>
+            </ul>
+          </nav>
         </article>
-        <nav aria-label="Project navigation">
-          <ul aria-label="Social links">
-            <li>
-              <Link href="https://hashnode.com/@sahiltiwari" className="group">
-                <div className={pageLinkStyles}>
-                  <ArrowRight className={arrowStyles} aria-hidden="true" />
-                  <span>Read how it was built</span>
-                </div>
-              </Link>
-            </li>
-            <li>
-              <Link href="https://linkly-website.vercel.app/" className="group">
-                <div className={pageLinkStyles}>
-                  <ArrowRight className={arrowStyles} aria-hidden="true" />
-                  <span>Download APK</span>
-                </div>
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="https://github.com/sahiltiwaridev/linkly"
-                className="group"
-              >
-                <div className={pageLinkStyles}>
-                  <ArrowRight className={arrowStyles} aria-hidden="true" />
-                  <span>Source</span>
-                </div>
-              </Link>
-            </li>
-          </ul>
-        </nav>
       </main>
       <Footer />
     </div>

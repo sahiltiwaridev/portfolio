@@ -1,4 +1,3 @@
-import ContactClient from "@/components/ContactClient";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
@@ -9,13 +8,14 @@ import {
   breadcrumbNode,
   buildMetadata,
 } from "@/lib/seo";
+import ContactForm from "@/components/ContactForm";
 
 export const metadata = buildMetadata({ ...PAGES.contact });
 
 export default function Contact() {
   return (
     <div className="min-h-screen flex flex-col">
-      <main className="w-11/12 md:w-1/2 flex flex-col mx-auto gap-8 pt-12 flex-1">
+      <main className="w-11/12 md:w-1/2 flex flex-col mx-auto gap-8 py-6 flex-1">
         <JsonLd
           graph={[
             {
@@ -31,7 +31,7 @@ export default function Contact() {
           ]}
         />
         <Header headername="Get in Touch" />
-        <ContactClient />
+        <ContactForm />
       </main>
       <Footer />
     </div>
